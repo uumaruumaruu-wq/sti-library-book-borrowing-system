@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Book Management')}"></head>
+<body><div class="app-shell">
+<div th:replace="~{fragments :: sidebar('books')}"></div>
+<main class="main">
+<div th:replace="~{layout :: topbar('Book Management', 'Add, update, search, and manage library books.')}"></div>
+<div th:replace="~{layout :: alerts}"></div>
+<section class="panel form-panel">
+<div class="panel-heading"><div><h2>Add a new book</h2><p>Enter the book details below.</p></div></div>
+<form th:action="@{/books/add}" method="post" class="form-grid">
+<label>Book title<input name="title" required maxlength="120" placeholder="Enter book title"></label>
+<label>Author<input name="author" required maxlength="100" placeholder="Enter author"></label>
+<label>ISBN / Book code<input name="isbn" maxlength="40" placeholder="Optional"></label>
+<label>Number of copies<input name="copies" type="number" min="1" value="1" required></label>
+<div class="form-actions"><button class="btn btn-primary" type="submit">＋ Add book</button></div>
+</form></section>
+<section class="panel">
+<div class="panel-heading"><div><h2>Book catalog</h2><p th:text="${#lists.size(books) + ' book titles in the catalog'}"></p></div><input id="bookSearch" class="search-input" placeholder="Search books..." oninput="filterTable('bookSearch','booksTable')"></div>
+<div class="table-wrap"><table id="booksTable"><thead><tr><th>Book title</th><th>Author</th><th>ISBN / Code</th><th>Total copies</th><th>Available</th><th>Actions</th></tr></thead>
+<tbody><tr th:each="book : ${books}">
+<td class="strong" th:text="${book.title}"></td><td th:text="${book.author}"></td><td th:text="${book.isbn}"></td><td th:text="${book.totalCopies}"></td><td><span class="availability" th:text="${book.availableCopies}"></span></td>
+<td class="actions"><a class="btn btn-light btn-small" th:href="@{/books/{id}/edit(id=${book.id})}">Edit</a><form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" onsubmit="return confirm('Delete this book?')"><button class="btn btn-danger btn-small" type="submit">Delete</button></form></td>
+</tr><tr th:if="${#lists.isEmpty(books)}"><td colspan="6" class="empty">No books added yet.</td></tr></tbody></table></div>
+</section>
+</main></div><script th:src="@{/js/app.js}"></script></body></html>

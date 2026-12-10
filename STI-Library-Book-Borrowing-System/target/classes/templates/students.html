@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Students')}"></head>
+<body><div class="app-shell"><div th:replace="~{fragments :: sidebar('students')}"></div>
+<main class="main"><div th:replace="~{layout :: topbar('Student Management', 'Register students who are allowed to borrow books.')}"></div>
+<div th:replace="~{layout :: alerts}"></div>
+<section class="panel form-panel"><div class="panel-heading"><div><h2>Register a student</h2><p>Student number must be unique.</p></div></div>
+<form th:action="@{/students/add}" method="post" class="form-grid">
+<label>Student number<input name="studentNumber" required placeholder="e.g. STI-2026-004"></label>
+<label>Full name<input name="fullName" required placeholder="Enter student's full name"></label>
+<label class="full-width">Course / Program<input name="course" required placeholder="e.g. BS Information Technology"></label>
+<div class="form-actions"><button class="btn btn-primary" type="submit">＋ Register student</button></div>
+</form></section>
+<section class="panel"><div class="panel-heading"><div><h2>Registered students</h2><p th:text="${#lists.size(students) + ' students registered'}"></p></div><input id="studentSearch" class="search-input" placeholder="Search students..." oninput="filterTable('studentSearch','studentsTable')"></div>
+<div class="table-wrap"><table id="studentsTable"><thead><tr><th>Student number</th><th>Full name</th><th>Course / Program</th></tr></thead><tbody>
+<tr th:each="student : ${students}"><td class="strong" th:text="${student.studentNumber}"></td><td th:text="${student.fullName}"></td><td th:text="${student.course}"></td></tr>
+<tr th:if="${#lists.isEmpty(students)}"><td colspan="3" class="empty">No students registered yet.</td></tr>
+</tbody></table></div></section></main></div><script th:src="@{/js/app.js}"></script></body></html>

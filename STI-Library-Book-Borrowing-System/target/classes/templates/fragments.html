@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="sidebar(active)" class="sidebar">
+    <div class="brand">
+        <div class="brand-mark">STI</div>
+        <div><strong>STI LIBRARY</strong><small>College Baliuag</small></div>
+    </div>
+    <div class="nav-label">MAIN MENU</div>
+    <nav>
+        <a th:href="@{/}" th:classappend="${active == 'dashboard'} ? 'active' : ''">▦ <span>Dashboard</span></a>
+        <a th:href="@{/books}" th:classappend="${active == 'books'} ? 'active' : ''">▤ <span>Book Management</span></a>
+        <a th:href="@{/students}" th:classappend="${active == 'students'} ? 'active' : ''">♙ <span>Students</span></a>
+        <a th:href="@{/borrow}" th:classappend="${active == 'borrow'} ? 'active' : ''">⇄ <span>Borrow a Book</span></a>
+        <a th:href="@{/records}" th:classappend="${active == 'records'} ? 'active' : ''">☷ <span>Borrowing Records</span></a>
+    </nav>
+    <div class="sidebar-bottom">Library Management System<br><span>Academic Project</span></div>
+</header>
+</body>
+</html>
