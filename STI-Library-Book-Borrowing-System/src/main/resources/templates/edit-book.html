@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Edit Book')}"></head>
+<body><div class="app-shell"><div th:replace="~{fragments :: sidebar('books')}"></div>
+<main class="main"><div th:replace="~{layout :: topbar('Edit Book', 'Update the selected book information.')}"></div>
+<div th:replace="~{layout :: alerts}"></div>
+<section class="panel form-panel"><form th:action="@{/books/{id}/edit(id=${book.id})}" method="post" class="form-grid">
+<label>Book title<input name="title" th:value="${book.title}" required maxlength="120"></label>
+<label>Author<input name="author" th:value="${book.author}" required maxlength="100"></label>
+<label>ISBN / Book code<input name="isbn" th:value="${book.isbn}" maxlength="40"></label>
+<label>Total copies<input name="totalCopies" type="number" min="1" th:value="${book.totalCopies}" required></label>
+<div class="form-actions"><a class="btn btn-light" th:href="@{/books}">Cancel</a><button class="btn btn-primary" type="submit">Save changes</button></div>
+</form></section></main></div></body></html>

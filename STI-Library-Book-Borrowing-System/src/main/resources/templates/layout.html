@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title + ' | STI Library'}">STI Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:fragment="topbar(title, subtitle)" class="topbar">
+    <div><h1 th:text="${title}">Page</h1><p th:text="${subtitle}">Subtitle</p></div>
+    <div class="user-chip"><span class="user-avatar">L</span><div><strong>Library Staff</strong><small>Administrator</small></div></div>
+</div>
+<div th:fragment="alerts">
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+</body></html>

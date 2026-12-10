@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Borrow a Book')}"></head>
+<body><div class="app-shell"><div th:replace="~{fragments :: sidebar('borrow')}"></div>
+<main class="main"><div th:replace="~{layout :: topbar('Borrow a Book', 'Create a borrowing transaction for a registered student.')}"></div>
+<div th:replace="~{layout :: alerts}"></div>
+<section class="panel form-panel narrow"><div class="panel-heading"><div><h2>New borrowing transaction</h2><p>Choose a student and an available book.</p></div></div>
+<form th:action="@{/borrow}" method="post" class="stack-form">
+<label>Student<select name="studentId" required><option value="">Select a student</option><option th:each="student : ${students}" th:value="${student.id}" th:text="${student.studentNumber + ' — ' + student.fullName}"></option></select></label>
+<label>Book<select name="bookId" required><option value="">Select an available book</option><option th:each="book : ${books}" th:if="${book.availableCopies > 0}" th:value="${book.id}" th:text="${book.title + ' — ' + book.availableCopies + ' available'}"></option></select></label>
+<div class="info-box"><strong>Borrowing policy</strong><p>Each student may borrow up to 3 books at a time. The sample loan period is 7 days.</p></div>
+<button class="btn btn-primary btn-wide" type="submit">Confirm borrowing</button>
+</form></section></main></div></body></html>

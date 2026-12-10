@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Dashboard')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments :: sidebar('dashboard')}"></div>
+    <main class="main">
+        <div th:replace="~{layout :: topbar('Dashboard', 'Here is an overview of your library.')}"></div>
+        <div th:replace="~{layout :: alerts}"></div>
+        <section class="stats-grid">
+            <article class="stat-card"><span class="stat-icon blue">▤</span><div><p>Total book copies</p><h2 th:text="${totalBooks}">0</h2></div></article>
+            <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Available copies</p><h2 th:text="${availableBooks}">0</h2></div></article>
+            <article class="stat-card"><span class="stat-icon orange">⇄</span><div><p>Currently borrowed</p><h2 th:text="${borrowedBooks}">0</h2></div></article>
+            <article class="stat-card"><span class="stat-icon purple">♙</span><div><p>Registered students</p><h2 th:text="${totalStudents}">0</h2></div></article>
+        </section>
+        <section class="panel">
+            <div class="panel-heading"><div><h2>Recent borrowing activity</h2><p>Latest transactions recorded in the system.</p></div><a class="btn btn-primary" th:href="@{/borrow}">＋ New borrowing</a></div>
+            <div class="table-wrap">
+                <table><thead><tr><th>Transaction</th><th>Student</th><th>Book</th><th>Borrow date</th><th>Status</th></tr></thead>
+                    <tbody>
+                    <tr th:each="record : ${recentRecords}">
+                        <td th:text="${'#BR-' + record.id}"></td>
+                        <td th:text="${@libraryService.findStudent(record.studentId).fullName}"></td>
+                        <td th:text="${@libraryService.findBook(record.bookId).title}"></td>
+                        <td th:text="${record.borrowDate}"></td>
+                        <td><span class="status" th:classappend="${record.returned} ? 'returned' : 'borrowed'" th:text="${record.returned} ? 'Returned' : 'Borrowed'"></span></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentRecords)}"><td colspan="5" class="empty">No borrowing activity yet. Start by recording a new transaction.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <div class="notice"><strong>Demo data:</strong> This version starts with sample books and students. Changes are kept while the application is running and reset when it restarts.</div>
+    </main>
+</div>
+</body></html>
